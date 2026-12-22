@@ -123,6 +123,14 @@ global.document = {
 };
 global.getSelection = () => ({ removeAllRanges() {}, addRange() {} });
 Object.defineProperty(globalThis, 'navigator', { value: { clipboard: { writeText: async () => {} } }, configurable: true });
+// Freeze the clock at 23:59 London time so the midnight rollover can be tested.
+const RealDate = Date;
+let fakeNow = RealDate.parse('2026-12-22T23:59:00Z');
+class FakeDate extends RealDate {
+  constructor(...args) { super(...(args.length ? args : [fakeNow])); }
+  static now() { return fakeNow; }
+}
+globalThis.Date = FakeDate;
 require('./app.js');
 
 const form = nodes['#visit-form'], date = nodes['#date'], name = nodes['#name'], result = nodes['#result'];
@@ -184,6 +192,20 @@ assert.equal(result.hidden, true, 'honeypot blocks output');
   await deniedButton._handlers.click();
   assert.equal(deniedButton.textContent, 'Note selected — copy the highlighted text', 'denied label');
   assert.equal(selectedNode, result.children.find(c => c.textContent && c.textContent.includes('visit note')), 'denied path selects the note');
+
+  // Date bounds refresh after midnight so a tab left open cannot submit yesterday.
+  fakeNow = RealDate.parse('2026-12-23T00:01:00Z');
+  if (date._handlers.focus) date._handlers.focus();
+  assert.equal(date.min, '2026-12-23', 'date min refreshes after midnight');
+  assert.equal(date.max, '2027-12-23', 'date max refreshes after midnight');
+  result.hidden = true; result.children = []; name.value = 'Ada'; name._cv = '';
+  nodes['#website'].value = ''; date.value = '2026-12-22';
+  form._handlers.submit({ preventDefault() {} });
+  assert.equal(result.hidden, true, 'yesterday rejected after midnight');
+  assert.equal(date.min, '2026-12-23', 'date min refreshes on submit after midnight');
+  date.value = '2026-12-23';
+  form._handlers.submit({ preventDefault() {} });
+  assert.equal(result.hidden, false, 'new London today accepted after midnight');
 
   console.log(`PASS imperial-cafe: ${ids.length} IDs, ${(css.match(/\{/g) || []).length} CSS rules, all behaviour checks including copy`);
 })().catch(err => { console.error(err); process.exitCode = 1; });
