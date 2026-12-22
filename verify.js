@@ -72,6 +72,16 @@ const data = JSON.parse(ld[1]);
 assert.equal(data['@type'], 'CafeOrCoffeeShop', 'schema type');
 assert.equal(data.telephone, '+442920463900', 'schema telephone');
 assert.equal(data.name, 'Imperial Cafe', 'schema name');
+assert.equal(data.contactPoint && data.contactPoint.telephone, '+442920463900', 'schema contact point');
+const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+assert.equal(ldBlocks.length, 2, 'two JSON-LD blocks');
+assert.equal(ldBlocks[1]['@type'], 'FAQPage', 'FAQ schema type');
+assert.equal(ldBlocks[1].mainEntity.length, 3, 'FAQ schema has three questions');
+for (const q of ldBlocks[1].mainEntity) {
+  assert.ok(html.includes(q.name), `FAQ question on page: ${q.name}`);
+  assert.ok(html.includes(q.acceptedAnswer.text), `FAQ answer on page: ${q.name}`);
+}
+assert.match(notFound, /name="robots" content="noindex, nofollow"/, '404 noindex');
 
 assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length, 'CSS braces balanced');
 assert.ok(!/studio/.test(css), 'no unused studio theme');
