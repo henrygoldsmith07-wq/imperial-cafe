@@ -2,11 +2,10 @@
 const form=document.querySelector('#visit-form'),date=document.querySelector('#date'),nameField=document.querySelector('#name');
 const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 const londonISO=d=>{const p=Object.fromEntries(parts.formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
-const today=londonISO(new Date());
-const [y,m,dd]=today.split('-').map(Number);
-date.min=today;date.max=new Date(Date.UTC(y,m-1,dd+365)).toISOString().slice(0,10);
+const setDateBounds=()=>{const today=londonISO(new Date());const [y,m,dd]=today.split('-').map(Number);date.min=today;date.max=new Date(Date.UTC(y,m-1,dd+365)).toISOString().slice(0,10);};
+setDateBounds();date.addEventListener('focus',setDateBounds);
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('#service').value=a.dataset.service}));
-form.addEventListener('submit',e=>{e.preventDefault();if(document.querySelector('#website').value)return;
+form.addEventListener('submit',e=>{e.preventDefault();if(document.querySelector('#website').value)return;setDateBounds();
 nameField.setCustomValidity(nameField.value.trim()?'':'Please enter your name.');
 if(!form.reportValidity())return;
 const name=nameField.value.trim();
