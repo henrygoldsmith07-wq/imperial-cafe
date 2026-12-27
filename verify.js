@@ -50,9 +50,14 @@ for (const [label, doc] of [['index', html], ['404', notFound]]) {
   }
 }
 assert.ok(!/img-src[^;]*data:/.test(html), 'CSP drops unused data image source');
-assert.match(notFound, /<link rel="stylesheet" href="style\.css">/, '404 uses site stylesheet');
+assert.match(notFound, /<link rel="stylesheet" href="\/imperial-cafe\/style\.css">/, '404 uses site stylesheet');
 assert.match(notFound, /<body class="diner">/, '404 uses site theme');
 assert.match(notFound, /<h1 id="not-found-title">Page not found\.<\/h1>/, '404 has a labelled heading');
+const basePath = new URL(html.match(/<link rel="canonical" href="([^"]+)"/)[1]).pathname;
+for (const m of notFound.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  const u = m[1];
+  assert.ok(u.startsWith('#') || u.startsWith('tel:') || u.startsWith(basePath), `404 local link is root-relative under ${basePath}: ${u}`);
+}
 assert.match(html, /name="referrer" content="strict-origin-when-cross-origin"/, 'referrer policy present');
 assert.ok(!/<script[^>]+src="https?:/.test(html), 'no remote scripts');
 assert.match(html, /<script src="app\.js" defer>/, 'local app script included');
