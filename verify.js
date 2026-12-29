@@ -95,6 +95,9 @@ assert.match(css, /@media\(prefers-reduced-motion:reduce\)/, 'reduced motion rul
 assert.match(css, /@media \(prefers-color-scheme: dark\)/, 'dark theme rule');
 assert.match(html, /name="theme-color" media="\(prefers-color-scheme: dark\)" content="#171210"/, 'dark theme-colour meta');
 assert.match(css, /@media print/, 'print rule');
+assert.match(css, /#visit-form\{display:none\}/, 'form hidden without JS');
+assert.match(css, /html\.js #visit-form\{display:block\}/, 'form shown once JS marks the document');
+assert.ok(read('app.js').includes("document.documentElement.classList.add('js')"), 'app.js marks the document as JS-enabled');
 assert.match(html, /class="planning-call" href="tel:/, 'dark-panel call link marked');
 assert.match(css, /\.planning-call:focus-visible\{outline-color:var\(--paper\)\}/, 'light focus ring scoped to dark-panel link');
 assert.ok(!/\.planning :focus-visible/.test(css), 'light ring not applied to whole planning subtree');
@@ -137,6 +140,7 @@ global.document = {
   querySelectorAll: sel => sel === '[data-service]' ? serviceLinks : [],
   createElement: () => el(),
   createRange: () => ({ selectNodeContents(node) { selectedNode = node; } }),
+  documentElement: { classList: { add() {} } },
 };
 global.getSelection = () => ({ removeAllRanges() {}, addRange() {} });
 Object.defineProperty(globalThis, 'navigator', { value: { clipboard: { writeText: async () => {} } }, configurable: true });

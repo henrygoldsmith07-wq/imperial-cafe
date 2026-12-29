@@ -70,3 +70,7 @@ Design-bar pass: paper-grain texture (`paper-grain.svg`), a soft two-layer shado
 ## Dark theme — 29 December 2026
 
 `@media (prefers-color-scheme: dark)`: tinted brown-black page `#171210`, cream ink `#efe5d5` (14.90:1), muted `#c8b7a5` (9.53:1), planning panel a lighter "closer" surface `#221613`, gold accent 12.42:1 on that panel, input border 3.72:1, gold plate with dark-brown line, dark `theme-color` meta. `node verify.js` passes (12 IDs, 146 CSS rules) and asserts the dark media query and meta. Dark and light 390×844 screenshots reviewed; light theme unchanged.
+
+## No-JS form — 29 December 2026
+
+With JavaScript off the form's submit button did nothing: CSP `form-action 'none'` blocks the submission while the form stayed visible. `#visit-form` is now hidden until `app.js` adds a `js` class to `<html>`; with JavaScript off the planning panel shows the call link and the `noscript` line instead. Checked in headless Chrome via CDP with script execution disabled: form `display: none`, noscript line visible; with scripts on: form `display: block`, `html` class `js`. `node verify.js` passes (12 IDs, 148 CSS rules).

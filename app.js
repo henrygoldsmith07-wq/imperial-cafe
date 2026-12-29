@@ -1,4 +1,5 @@
 'use strict';
+document.documentElement.classList.add('js');
 const form=document.querySelector('#visit-form'),date=document.querySelector('#date'),nameField=document.querySelector('#name');
 const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
 const londonISO=d=>{const p=Object.fromEntries(parts.formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
