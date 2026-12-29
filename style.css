@@ -19,3 +19,23 @@ footer{font-size:13px}
 .mobile a{font-size:16px}
 .map-lines{position:absolute;inset:0;width:100%;height:100%}
 .map-art small{font-size:13px}
+
+/* Design pass — 29 December 2026.
+   Design bar: one anchor per screen, one accent (plate gold #f3d778), paper grain,
+   soft shadows, big numerals, one idea per screen. */
+body{background-image:url(paper-grain.svg);background-size:176px 176px}
+:focus-visible{outline-color:var(--ink)}
+.diner .art{box-shadow:0 44px 72px -32px rgba(99,39,29,.62),0 14px 26px -16px rgba(99,39,29,.38);transform:rotate(-2deg)}
+.button{box-shadow:0 12px 24px -14px rgba(99,39,29,.6)}
+.button:hover,.button.secondary:hover{background:#f3d778;color:var(--ink);border-color:var(--ink)}
+.services li{padding:0}
+.services li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;padding:1.25rem 0;text-decoration:none;font-size:16px}
+.services li a h3{font-size:22px}
+.services li a span{font-size:16px;color:var(--muted);white-space:nowrap}
+.services li a:hover span{color:var(--ink);text-decoration:underline}
+.planning-call{display:inline-block;margin-top:1.25rem;font-family:var(--display);font-size:clamp(2.25rem,11vw,3.75rem);line-height:1;letter-spacing:-.02em;color:#f3d778;text-decoration:none;font-variant-numeric:tabular-nums}
+.planning form{box-shadow:0 32px 64px -24px rgba(30,10,6,.55),0 0 0 1px rgba(255,246,223,.06)}
+.address-num{display:block;font-family:var(--display);font-size:clamp(4.5rem,24vw,7.5rem);line-height:.8;letter-spacing:-.06em;margin-bottom:.4rem}
+.map-art{box-shadow:0 24px 48px -24px rgba(99,39,29,.4)}
+.map-art a{color:var(--ink)}
+@media(max-width:760px){.hero{padding:1.75rem 0 2rem;gap:1rem}.label{margin-bottom:.75rem}.hero .actions{margin-top:1.25rem}.hero .art{max-width:300px}}

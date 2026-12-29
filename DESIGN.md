@@ -57,3 +57,22 @@ This file records the specific-website-design pass of 22 December 2026. Earlier 
 **Unchecked / not done.** Cold review by a fresh reviewer; Safari/Firefox; formal WCAG audit; Lighthouse/performance measurement; real phone answer, owner approval or launch; GitHub Pages remains disabled and canonical/social URLs still point at the non-live Pages URL. Opening hours, prices and menu remain unconfirmed with the owner.
 
 **Files changed.** index.html, style.css, 404.html, verify.js, DESIGN.md, README.md.
+
+## Design pass — 29 December 2026 (design bar)
+
+**Brief.** Henry's 29 Dec design bar: one strong visual anchor per screen, one accent colour per screen, real materials and soft shadows, big numerals, one idea per screen; plus unslop 1–5, the taste rules and the dark-mode rules.
+
+**What changed.**
+- **Paper grain** — new `paper-grain.svg` (176 px tile, 220 speckles at 7% ink) behind the cream paper (`body` background-image); the texture is the material, not a gradient.
+- **Hero anchor** — the plate keeps its gold fill (`#f3d778`, the single accent) and gains a two-layer soft shadow and a 2° tilt; at 390 px the plate now fits the first screen (top 529 → 506, bottom 869 → 806, height 340 → 300) above the fixed action bar.
+- **Big numerals** — the planning panel phone number is gold Georgia display at `clamp(2.25rem,11vw,3.75rem)` (8.05:1 on ink); the visit section opens with a "33" street-number numeral at `clamp(4.5rem,24vw,7.5rem)` above the address.
+- **Full-row targets** — each enquiry row is one `a` (min height 64 px); the small action is a `<span>` inside it.
+- **One accent** — gold is the only accent (plate, phone numeral, button hover); the focus ring is ink; `.button.secondary:hover` now has a hover state (previously overridden by the later `.button.secondary` rule).
+- **Contrast fix** — the map-art link inherited `--line` (`#d8b59c`, 1.77:1 on paper); it is now ink (10.61:1).
+- **Copy trimmed** (unslop 2/5) — hero intro → "A cafe stop on Splott Road."; services paragraph → "Call for the current menu and prices."; the planning second paragraph and the visit hint removed. FAQ copy untouched (schema-mirrored).
+- **Screen readers** — decorative `↗` characters are wrapped in `<span aria-hidden="true">`.
+- **Dark-mode rules audit** — the one dark surface (planning panel): tinted brown `#63271d` not black ✓; the light form is the closer thing ✓; soft gold accent ✓; cream paper text not pure white ✓; h2 weight 500 (thin) ✓. No `prefers-color-scheme: dark` theme this round (next candidate).
+
+**Checks.** `node verify.js` → PASS (12 IDs, 138 CSS rules). 390 px: `scrollWidth` 390 = `innerWidth` (no sideways scroll), no element past the viewport. Contrast: ink on paper 10.61:1, muted on paper 6.23:1, gold on ink 8.05:1, map link 1.77:1 → 10.61:1. Before/after phone screenshots at 390×844: `D:\openbot-scratch\OPEN-91\shots\before2-hero.png` / `final-hero.png` (full-page: `before2-full.png` / `final-full.png`); desktop 1440×844: `desktop-hero.png`.
+
+**Files changed.** index.html, style.css, paper-grain.svg, DESIGN.md, README.md.
