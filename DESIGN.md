@@ -76,3 +76,7 @@ This file records the specific-website-design pass of 22 December 2026. Earlier 
 **Checks.** `node verify.js` → PASS (12 IDs, 138 CSS rules). 390 px: `scrollWidth` 390 = `innerWidth` (no sideways scroll), no element past the viewport. Contrast: ink on paper 10.61:1, muted on paper 6.23:1, gold on ink 8.05:1, map link 1.77:1 → 10.61:1. Before/after phone screenshots at 390×844: `D:\openbot-scratch\OPEN-91\shots\before2-hero.png` / `final-hero.png` (full-page: `before2-full.png` / `final-full.png`); desktop 1440×844: `desktop-hero.png`.
 
 **Files changed.** index.html, style.css, paper-grain.svg, DESIGN.md, README.md.
+
+## Dark theme — 29 December 2026 (dark-mode rules)
+
+`@media (prefers-color-scheme: dark)` swaps the diner tokens for a tinted dark set and applies the nine dark-mode rules: tinted brown-black `#171210` (not `#000`); the planning panel is a lighter "closer" surface `#221613`; colours softened (gold `#f3d778` on `#221613` = 12.42:1, cream ink `#efe5d5` on `#171210` = 14.90:1, muted `#c8b7a5` = 9.53:1, input border `#7f6c5d` = 3.72:1); text is cream not pure white; headings stay weight 500; the plate keeps its gold fill with a dark-brown line (`#3a1a12`) so the illustration still reads. A `theme-color` meta for dark (`#171210`) is added. `verify.js` asserts the dark media query and meta. Light theme unchanged (same 390 px metrics: plate bottom 806, scrollWidth 390).

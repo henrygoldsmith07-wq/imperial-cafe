@@ -92,6 +92,8 @@ assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length, '
 assert.ok(!/studio/.test(css), 'no unused studio theme');
 assert.ok(css.includes('.diner{'), 'active diner theme present');
 assert.match(css, /@media\(prefers-reduced-motion:reduce\)/, 'reduced motion rule');
+assert.match(css, /@media \(prefers-color-scheme: dark\)/, 'dark theme rule');
+assert.match(html, /name="theme-color" media="\(prefers-color-scheme: dark\)" content="#171210"/, 'dark theme-colour meta');
 assert.match(css, /@media print/, 'print rule');
 assert.match(html, /class="planning-call" href="tel:/, 'dark-panel call link marked');
 assert.match(css, /\.planning-call:focus-visible\{outline-color:var\(--paper\)\}/, 'light focus ring scoped to dark-panel link');
