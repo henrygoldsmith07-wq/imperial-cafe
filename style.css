@@ -39,3 +39,18 @@ body{background-image:url(paper-grain.svg);background-size:176px 176px}
 .map-art{box-shadow:0 24px 48px -24px rgba(99,39,29,.4)}
 .map-art a{color:var(--ink)}
 @media(max-width:760px){.hero{padding:1.75rem 0 2rem;gap:1rem}.label{margin-bottom:.75rem}.hero .actions{margin-top:1.25rem}.hero .art{max-width:300px}}
+/* Dark theme — 29 December 2026 (dark-mode rules: tinted dark, closer things lighter, softened colours,
+   ~90% white text, thin type, light top edge). Follows prefers-color-scheme. */
+@media (prefers-color-scheme: dark){
+  .diner{--paper:#171210;--ink:#efe5d5;--line:#47372f;--muted:#c8b7a5}
+  .diner .planning{background:#221613;color:var(--ink)}
+  .diner .art{color:#3a1a12;outline-color:#3a1a12}
+  .diner .button:hover,.diner .button.secondary:hover{color:#1a1210}
+  .diner .map-art a{background:#221613}
+  .diner input,.diner select,.diner textarea{border-color:#7f6c5d}
+  .diner .planning-call{color:#f3d778}
+}
+
+/* No-JS: the form needs app.js, so reveal it only once the script has run. */
+#visit-form{display:none}
+html.js #visit-form{display:block}

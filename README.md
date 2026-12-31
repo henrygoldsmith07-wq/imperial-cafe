@@ -66,3 +66,11 @@ GitHub Pages serves `404.html` for any missing path under the site while the bro
 ## Design pass — 29 December 2026
 
 Design-bar pass: paper-grain texture (`paper-grain.svg`), a soft two-layer shadow and 2° tilt on the plate, the phone number as a big gold numeral in the planning panel, a big "33" street-number numeral above the address, full-row enquiry links, a hover state on secondary buttons, ink map-link text (was 1.77:1 on paper), trimmed copy and `aria-hidden` decorative arrows. `node verify.js` passes (12 IDs, 138 CSS rules); at 390 px `scrollWidth` is 390 (no sideways scroll). Before/after phone screenshots at 390×844 and a desktop 1440×844 shot were reviewed. Lighthouse and screen-reader checks were not repeated.
+
+## Dark theme — 29 December 2026
+
+`@media (prefers-color-scheme: dark)`: tinted brown-black page `#171210`, cream ink `#efe5d5` (14.90:1), muted `#c8b7a5` (9.53:1), planning panel a lighter "closer" surface `#221613`, gold accent 12.42:1 on that panel, input border 3.72:1, gold plate with dark-brown line, dark `theme-color` meta. `node verify.js` passes (12 IDs, 146 CSS rules) and asserts the dark media query and meta. Dark and light 390×844 screenshots reviewed; light theme unchanged.
+
+## No-JS form — 29 December 2026
+
+With JavaScript off the form's submit button did nothing: CSP `form-action 'none'` blocks the submission while the form stayed visible. `#visit-form` is now hidden until `app.js` adds a `js` class to `<html>`; with JavaScript off the planning panel shows the call link and the `noscript` line instead. Checked in headless Chrome via CDP with script execution disabled: form `display: none`, noscript line visible; with scripts on: form `display: block`, `html` class `js`. `node verify.js` passes (12 IDs, 148 CSS rules).
