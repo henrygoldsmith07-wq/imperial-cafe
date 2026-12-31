@@ -50,3 +50,7 @@ body{background-image:url(paper-grain.svg);background-size:176px 176px}
   .diner input,.diner select,.diner textarea{border-color:#7f6c5d}
   .diner .planning-call{color:#f3d778}
 }
+
+/* No-JS: the form needs app.js, so reveal it only once the script has run. */
+#visit-form{display:none}
+html.js #visit-form{display:block}
